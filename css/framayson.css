@@ -665,16 +665,16 @@ body:has(.page:target) .page:target {
   display: block;
 }
 
-/* "3D" pops out toward the viewer and back, with a gold (or navy) extruded edge (2026-12-18) */
+/* "3D" pops out toward the viewer and back (2026-12-18). Kept sharp: no 3D tilt, zoom or
+   soft shadow (those blur the letters); the depth comes from solid gold layers that grow
+   while the letters lift up and to the left. */
 .pop3d {
   --ext: #c8a24a;
   --ext2: #8f6f24;
   display: inline-block;
   font-weight: 900;
-  transform-origin: 50% 60%;
-  margin: 0 .12em 0 .04em;
+  margin: 0 .14em 0 .02em;
   animation: pop3d 3.2s ease-in-out infinite;
-  will-change: transform;
 }
 .eyebrow .pop3d {
   --ext: #0f2742;
@@ -682,17 +682,31 @@ body:has(.page:target) .page:target {
 }
 @keyframes pop3d {
   0%,100% {
-    transform: perspective(420px) translateZ(0) rotateX(0) rotateY(0) scale(1);
-    text-shadow: .02em .02em 0 var(--ext),.04em .04em 0 var(--ext2);
+    transform: translate(0,0);
+    text-shadow: 1px 1px 0 var(--ext);
   }
   50% {
-    transform: perspective(420px) translateZ(40px) rotateX(12deg) rotateY(-20deg) scale(1.25);
-    text-shadow: .02em .02em 0 var(--ext),.04em .04em 0 var(--ext),.06em .06em 0 var(--ext2),.08em .08em 0 var(--ext2),.1em .12em .12em #0005;
+    transform: translate(-3px,-3px);
+    text-shadow: 1px 1px 0 var(--ext),2px 2px 0 var(--ext),3px 3px 0 var(--ext2),4px 4px 0 var(--ext2),5px 5px 0 var(--ext2);
+  }
+}
+/* Slimmer edge on small text (menu, labels) */
+.links .pop3d,.mobile-nav-links .pop3d,.eyebrow .pop3d {
+  animation-name: pop3d-sm;
+}
+@keyframes pop3d-sm {
+  0%,100% {
+    transform: translate(0,0);
+    text-shadow: 1px 1px 0 var(--ext);
+  }
+  50% {
+    transform: translate(-2px,-2px);
+    text-shadow: 1px 1px 0 var(--ext),2px 2px 0 var(--ext2),3px 3px 0 var(--ext2);
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .pop3d {
     animation: none;
-    text-shadow: .02em .02em 0 var(--ext),.04em .04em 0 var(--ext2);
+    text-shadow: 1px 1px 0 var(--ext),2px 2px 0 var(--ext2);
   }
 }
