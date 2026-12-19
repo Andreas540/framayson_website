@@ -118,6 +118,7 @@ header {
 }
 
 .links button {
+  white-space: nowrap;
   border: 0;
   background: none;
   cursor: pointer;
@@ -647,7 +648,10 @@ p {
   border-bottom: 0;
 }
 
-@media(max-width:800px) {
+/* The full menu needs about 1,020 px next to the name, so the Menu button takes over
+   below 1,040 px; until 2026-12-18 that happened only below 800 px, and the menu wrapped
+   and pushed Contact Us off the edge in between */
+@media(max-width:1040px) {
   .mobile-nav {
     display: block;
   }
