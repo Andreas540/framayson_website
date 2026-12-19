@@ -719,3 +719,14 @@ body:has(.page:target) .page:target {
     text-shadow: 1px 1px 0 var(--ext),2px 2px 0 var(--ext2);
   }
 }
+
+/* "3D Project Visualization" shown bigger (user, 2026-12-18): the home card title and the
+   label at the top of the 3D Visualization page */
+.title-3d {
+  font-size: clamp(26px,2.6vw,32px);
+  letter-spacing: -.02em;
+}
+.eyebrow-3d {
+  font-size: clamp(18px,2.2vw,26px);
+  letter-spacing: .12em;
+}
