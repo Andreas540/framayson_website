@@ -1,7 +1,10 @@
 :root {
   --ink: #1b2932;
   --muted: #63717a;
-  --orange: #e87732;
+  --orange: #c8a24a; /* gold from the Open Frame logo (was orange #e87732, 2026-12-18) */
+  --gold: #c8a24a;
+  --gold-dark: #8f6f24;
+  --navy: #0f2742;
   --cream: #faf8f5;
   --line: #e9e5df;
 }
@@ -129,8 +132,8 @@ header {
 }
 
 .button,.links .contact-nav {
-  background: var(--orange);
-  color: white;
+  background: var(--gold);
+  color: var(--navy);
   border: 0;
   border-radius: 7px;
   padding: 12px 20px;
@@ -143,8 +146,8 @@ header {
 }
 
 .button:hover,.links .contact-nav:hover {
-  background: #cc5d1b;
-  color: white;
+  background: #b48e3a;
+  color: var(--navy);
 }
 
 .button.outline {
@@ -154,8 +157,8 @@ header {
 }
 
 .button.outline:hover {
-  border-color: var(--orange);
-  color: #bd581e;
+  border-color: var(--gold);
+  color: var(--gold-dark);
 }
 
 .wrap {
@@ -173,7 +176,7 @@ header {
 }
 
 .hero {
-  background: linear-gradient(115deg,#172b36 0%,#263f4b 70%,#3e4d4d 100%);
+  background: linear-gradient(115deg,#0f2742 0%,#173559 70%,#22426a 100%);
   color: white;
   padding: 100px 0 105px;
   position: relative;
@@ -197,7 +200,10 @@ header {
   letter-spacing: .18em;
   font-weight: 800;
   text-transform: uppercase;
-  color: var(--orange);
+  color: var(--gold-dark);
+}
+.hero .eyebrow,.cta .eyebrow {
+  color: var(--gold);
 }
 
 h1 {
@@ -282,11 +288,11 @@ p {
 }
 
 .software {
-  background: linear-gradient(135deg,#e6edf0,#d2e0e5);
+  background: linear-gradient(135deg,#e8edf3,#d3dde9);
 }
 
 .visual {
-  background: linear-gradient(135deg,#243846,#526b75);
+  background: linear-gradient(135deg,#0f2742,#2b4a70);
 }
 
 .dashboard {
@@ -316,12 +322,12 @@ p {
 
 .dash-bars span {
   flex: 1;
-  background: #e87732;
+  background: var(--gold);
   border-radius: 4px 4px 0 0;
 }
 
 .dash-bars span:nth-child(even) {
-  background: #88a6b4;
+  background: #9fb0c4;
 }
 
 .building {
@@ -333,7 +339,7 @@ p {
   grid-template-columns: repeat(4,1fr);
   gap: 8px;
   padding: 12px;
-  box-shadow: 18px 15px 0 #e8773266;
+  box-shadow: 18px 15px 0 #c8a24a66;
 }
 
 .building i {
@@ -351,7 +357,7 @@ p {
 
 .text-link {
   font-weight: 800;
-  color: #c95b1b;
+  color: var(--gold-dark);
   cursor: pointer;
   border: 0;
   background: none;
@@ -384,7 +390,7 @@ p {
 }
 
 .number {
-  color: var(--orange);
+  color: var(--gold-dark);
   font-weight: 800;
   font-size: 14px;
 }
@@ -448,7 +454,7 @@ p {
 }
 
 .cta {
-  background: #1b303a;
+  background: var(--navy);
   color: white;
   padding: 70px 0;
 }
@@ -494,7 +500,7 @@ p {
 }
 
 .foot {
-  background: #142630;
+  background: #0b1d31;
   color: #c4d1d5;
   padding: 40px 0;
 }
@@ -657,4 +663,36 @@ body:has(.page:target) .page:not(:target) {
 
 body:has(.page:target) .page:target {
   display: block;
+}
+
+/* "3D" pops out toward the viewer and back, with a gold (or navy) extruded edge (2026-12-18) */
+.pop3d {
+  --ext: #c8a24a;
+  --ext2: #8f6f24;
+  display: inline-block;
+  font-weight: 900;
+  transform-origin: 50% 60%;
+  margin: 0 .12em 0 .04em;
+  animation: pop3d 3.2s ease-in-out infinite;
+  will-change: transform;
+}
+.eyebrow .pop3d {
+  --ext: #0f2742;
+  --ext2: #0f2742;
+}
+@keyframes pop3d {
+  0%,100% {
+    transform: perspective(420px) translateZ(0) rotateX(0) rotateY(0) scale(1);
+    text-shadow: .02em .02em 0 var(--ext),.04em .04em 0 var(--ext2);
+  }
+  50% {
+    transform: perspective(420px) translateZ(40px) rotateX(12deg) rotateY(-20deg) scale(1.25);
+    text-shadow: .02em .02em 0 var(--ext),.04em .04em 0 var(--ext),.06em .06em 0 var(--ext2),.08em .08em 0 var(--ext2),.1em .12em .12em #0005;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pop3d {
+    animation: none;
+    text-shadow: .02em .02em 0 var(--ext),.04em .04em 0 var(--ext2);
+  }
 }
