@@ -35,9 +35,9 @@ header {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: #fffefaed;
+  background: #0f2742f5;
   backdrop-filter: blur(15px);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid #0a1c30;
 }
 
 .nav {
@@ -77,41 +77,33 @@ header {
   display: block;
 }
 
-/* Wordmark styled like the Framayson logo: serif brown name, gold lines, italic tagline */
+/* Wordmark styled like the Open Frame logo (2026-12-18): white bold name, gold spaced line, light tagline, on the navy header */
 .wordmark {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  color: #3b2a1c;
-  font-family: Georgia,'Times New Roman',serif;
-  font-weight: 400;
+  align-items: flex-start;
+  color: #fff;
+  font-family: "Helvetica Neue",Helvetica,Arial,sans-serif;
   line-height: 1.1;
 }
 .wm-name {
   font-size: 24px;
-  letter-spacing: .12em;
+  font-weight: 800;
+  letter-spacing: .04em;
 }
 .wm-sub {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  font-family: Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+  display: block;
+  color: #c8a24a;
   font-size: 9px;
-  letter-spacing: .3em;
-  margin: 2px 0;
-}
-.wm-sub::before,.wm-sub::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: #c8901e;
+  font-weight: 600;
+  letter-spacing: .42em;
+  margin: 4px 0 3px;
 }
 .brand small {
   display: block;
   font-size: 11px;
-  font-style: italic;
-  color: #3b2a1c;
+  font-weight: 400;
+  color: #b9c4d0;
   letter-spacing: 0;
   white-space: nowrap;
 }
@@ -128,12 +120,12 @@ header {
   cursor: pointer;
   font-weight: 600;
   font-size: 13px;
-  color: #4b5962;
+  color: #d5dce4;
   padding: 8px 0;
 }
 
 .links button.active,.links button:hover {
-  color: #d75f1a;
+  color: #c8a24a;
 }
 
 .button,.links .contact-nav {
@@ -539,9 +531,8 @@ p {
   .menu {
     display: block;
     background: none;
-    border: 1px solid var(--line);
-    border-radius: 7px;
-    padding: 8px 12px;
+    border: 0;
+    padding: 0;
     cursor: pointer;
   }
   .links {
@@ -613,7 +604,8 @@ p {
 .mobile-nav summary {
   list-style: none;
   cursor: pointer;
-  border: 1px solid var(--line);
+  color: #fff;
+  border: 1px solid #ffffff55;
   border-radius: 7px;
   padding: 8px 12px;
 }
