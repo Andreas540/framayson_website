@@ -417,6 +417,30 @@ p {
   color: var(--muted);
 }
 
+/* 3D Animation page: Framayson 3D Animation logo beside the heading */
+.head-with-logo {
+  display: grid;
+  grid-template-columns: 1fr minmax(260px, 420px);
+  gap: 40px;
+  align-items: center;
+}
+.head-logo {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+@media(max-width:800px) {
+  .head-with-logo {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .head-logo {
+    order: -1;
+    max-width: 340px;
+    margin: -30px auto 0;
+  }
+}
+
 .split {
   display: grid;
   grid-template-columns: 1.1fr .9fr;
